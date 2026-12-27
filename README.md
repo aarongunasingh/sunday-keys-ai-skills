@@ -50,18 +50,12 @@ flowchart TD
 This is how the PC and the iPad work together:
 
 ```mermaid
-flowchart LR
-    subgraph PC["Windows PC"]
-        CC["Claude Code<br/>with the skill"] --> S["Skill scripts"]
-        S --> IC["iphone-control"]
-        R["Recorder<br/>pymobiledevice3"] --> M["Measuring<br/>ffmpeg and Python"]
-        M --> CC
-    end
-    subgraph IP["iPad"]
-        SK["Sunday Keys"]
-    end
-    IC -- "taps, knobs, test chords" --> SK
-    SK -- "sound over Wi-Fi" --> R
+flowchart TD
+    A["Claude Code<br/>with the skill"] --> B["iphone-control<br/>on the PC"]
+    B -- "taps, knobs, test chords" --> C["Sunday Keys<br/>on the iPad"]
+    C -- "sound over Wi-Fi" --> D["Recorder<br/>on the PC"]
+    D --> E["Measuring<br/>on the PC"]
+    E -- "loudness, tone, reverb" --> A
 ```
 
 ## What you need
