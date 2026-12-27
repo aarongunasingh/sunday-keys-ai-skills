@@ -198,3 +198,7 @@ A hymn patch with pipe organ, grand piano, strings and choir, built with the Cla
 | Taps miss their target | The screen size or app version differs from the tested one |
 
 Details for Claude, and for the curious, are in [setup.md](claude/sunday-keys-patch/references/setup.md), [sounds.md](claude/sunday-keys-patch/references/sounds.md) and [effects.md](claude/sunday-keys-patch/references/effects.md).
+
+## License
+
+[MIT](LICENSE): you may use, change and share this, as long as you keep the license text. The tools it relies on, such as iphone-control and pymobiledevice3, are installed separately and have their own licenses.
