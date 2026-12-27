@@ -32,6 +32,9 @@ For anything `sk.py` can't do: `"$PY" "$S/ipad.py" '[["iphone_tap",{"x":500,"y":
 - **The tempo lock stores the tempo of the moment it is closed.** Changing the tempo afterwards is forgotten; `tempo` handles this. A patch without the lock keeps whatever tempo was last set.
 - **A drag shorter than about 10 points counts as a tap** and opens a "Link to Live Control" pop-up that blocks everything. The scripts always add 40 points sideways. If it opens, `discard` closes it (and the panel).
 - **Live Control** (bar under slot 3, each sound has one): open the effect, long-press the knob, switch on "Link to Live Control", drag Min and Max, tap beside the pop-up, confirm. Several settings can share it. `live N %` moves it. A real wheel or pedal can be linked with MIDI Learn. Tested on Tone and Equalizer.
+- **Linking Tone, by position**: `fx N 1 Tone`, power (852,104), long-press the handle (692,328), switch (384,340), drag Min from (104,304), tap (600,430), `confirm`. Min dropped at x 221 gave 1.4 kHz (good for strings and harp), at x 190 0.46 kHz (dark pad).
+- **A plain sideways swipe on a Live Control bar scrolls the module strip** instead, and then every column number is wrong. `live` holds the bar first, closes the pop-up this opens, and scrolls back if needed. If a sound shows up in the wrong column, that is why: nothing is lost.
+- **Envelope**: strings, pads and harp have a tab ADSR in the sound's settings, the felt piano doesn't. Tap (centre + 59, 122), then (277,135); `set "Release 2800"` works there.
 - **Mod Filter** (tab in the sound's settings): on Pipe Organ and Choral Ensemble the on-screen wheel changed nothing we could measure, whatever the range. Not tested with a real wheel. Use the Live Control instead.
 - Sound settings, tab Settings: Block Sustain (ignore the pedal), transpose, voice count, pan, and Volume Fader Range (that is the "−3 dB" beside a slider: its top).
 - **Note names**: the app's range editor calls middle C C3; our scripts call it C4. Ranges: button at (1086,606), scroll down, drag the round handles (20 points per white key), same button at (1085,72) closes it.
@@ -41,6 +44,8 @@ For anything `sk.py` can't do: `"$PY" "$S/ipad.py" '[["iphone_tap",{"x":500,"y":
 - A search in the sound browser takes 20–50 s. The piano under the browser opens only after a sound is selected; `audition` does this.
 - New sounds arrive with an empty MIDI slot and three effects, of which a reverb is often **already on**.
 - Taps while a panel is opening or closing are lost. `confirm` and `discard` wait for the panel to go.
+- `tempo` right after `new` once stopped with "no tempo box on show". The tempo was right but not locked: run `tempo` again.
+- Range handles can land one key beside the target: check the note names in the row afterwards.
 - Gains move in steps of 0.5 dB, frequencies in rounded steps; the scripts accept 4% off for frequencies, 1 for percent, 0.3 for dB.
 - Upright sliders in Hz (Delay's Filter) aren't supported by `set`: use a preset or drag by hand.
 - In the sound browser don't tap right of x 1040: that gives star ratings.

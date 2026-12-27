@@ -90,6 +90,7 @@ Controls and presets of Easy Chord and Sequencer were looked at, not recorded.
 | Electric piano | Overdrive Saturator, low mix | Tremolo or Chorus | PrimaVerb small room |
 | Pipe organ (hymn) | Tone, on the Live Control | Equalizer shelf 4 kHz, on the same Live Control | PrimaVerb Lush Hall 31%, chorus 0; never Rotor |
 | Strings under an organ | – | – | SolaVerb 35%, chorus and pitch mod 0, low cut 250 Hz |
+| Strings carrying a song | Tone, on the Live Control | – | PrimaVerb Lush Hall 41%, chorus 0 |
 | Choir with quick chords | – | Halo Shimmer Subtle, last chorus only | SolaVerb size 30, reflectivity 25, wet 30 |
 | B3 organ | Rotor slow | Overdrive, light | PrimaVerb small room, 10% |
 | Pluck or arp | Tone 4–8 kHz | Delay 1/8d | PrimaVerb small room |

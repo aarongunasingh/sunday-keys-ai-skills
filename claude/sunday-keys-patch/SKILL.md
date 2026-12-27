@@ -32,10 +32,10 @@ Two or three layers is nearly always enough: one that carries the notes, one tha
 ```bash
 bash "$S/sk.sh" setlist "Claude Test" new "Patch name" tempo 72        # tempo is locked to the patch
 bash "$S/sk.sh" audition 1 "felt"                                       # prints sounds with their row heights
-bash "$S/rec.sh" aud 17 "$("$PY" "$S/audtake.py" 'C3 G3 C4 E4' 219 264 309)" && "$PY" "$S/compare.py" aud.wav nameA nameB nameC
+bash "$S/aud.sh" 'C3 G3 C4 E4' 2 nameA=219 nameB=264 nameC=309           # one take per sound, then all numbers; hold 2 s for piano and plucks, 3 strings, 4 pads
 bash "$S/sk.sh" pick 1 "Exact Sound Name"                               # or: cancel
 ```
-(`. "$S/env.sh"` first, for `$PY`.) For a second layer, first mute the others (`vol 1 539`), or they play too. A search takes 20–50 s, so pick the words well and compare several sounds from one list. Candidates that differ only by a dB or so are the same choice: decide on tail, width and low end. If you already know the sound, `sound 1 "Exact Name"` adds it directly. Use chords in the song's key and in the range the user would play.
+(`. "$S/env.sh"` first, for `$PY`.) For a second layer, first mute the others (`vol 1 539`), or they play too. A search takes 20–50 s, so pick the words well and compare several sounds from one list. Candidates that differ only by a dB or so are the same choice: decide on tail, width and low end. For strings and pads also compare how fast they swell in with the song's chord pace. A name says little: pads called "dark" were nearly pure rumble, and the best brass-like pad was called an organ. If you already know the sound, `sound 1 "Exact Name"` adds it directly. Use chords in the song's key and in the range the user would play.
 
 ## 3. Build
 One job per command, chained in a single call; it stops at the first failure and shows a screenshot. Run `"$PY" "$S/sk.py"` without arguments for all commands.
@@ -57,7 +57,9 @@ bash "$S/rec.sh" v1 15 "$("$PY" "$S/solotake.py" 'C3 G3 C4 E4' 443 472)" && "$PY
 bash "$S/rec.sh" v1song 16 "$("$PY" "$S/chords.py" 3 'C2 C3 G3 E4' 'G2 B2 G3 D4' 'A2 C3 A3 E4')" && bash "$S/measure.sh" v1song.wav
 bash "$S/rec.sh" fx 14 "$("$PY" "$S/abtake.py" 1 'C3 G3 C4 E4' '1 2')" && "$PY" "$S/compare.py" fx.wav dry reverb delay   # slots must be off first
 ```
-Slow pads need time to swell: record each layer on its own with a longer hold, `HOLD=5 ONLY=2` in front of both scripts (`ONLY="all 1"` for the rest).
+Slow pads need time to swell: record each layer on its own with a longer hold, `HOLD=5 ONLY=2` in front of both scripts (`ONLY="all 1"` for the rest). Measuring another snapshot than the first: `SNAP=4` in front of `solotake.py`.
+
+A piano or harp fades while strings and pads hold, so its average makes it look too quiet and its loudest moment too loud. Read both (`measure.sh`: I and Loudest) and set the level about halfway.
 
 With three or four modules, muting inside the take eats the time. Mute first (`vol 1 539 vol 3 539 vol 4 539`), then record one layer with `HOLD=3 chords.py 3 '...'`, once per layer. Tapping a saved snapshot puts the volumes back.
 
@@ -71,6 +73,7 @@ What to look for (guides from one approved mix, not rules):
 | mud (200–500 Hz) level with or above low, and pad strong there | muddy | dip 250–400 Hz on the pad first, then the piano |
 | pad's presence more than ~35 dB under its mid | too dark, only felt as rumble | open the pad's high cut |
 | two layers strong in the same band | masking | cut the one that fills, not the one that carries |
+| level falls 3 dB or more at every chord change | strings or pad swell in too slowly | their reverb wetter (31 to 41 % took 1 to 2 dB off the holes; a longer release did nothing) |
 | tail above −25 dB at 1.5 s on a rhythmic part | smears | less wet, smaller size |
 | width falls sharply when layers are combined | they partly cancel in mono | less chorus on one of them |
 
@@ -81,8 +84,8 @@ Keep the first complete version's recording: it is the "before".
 
 If the song has sections, set up snapshots once the full sound is right: `snap 1`, set volumes and switches, `save`; then `snap 2` and so on. Snapshots hold volumes, effect on/off, the Live Control and the mod wheel; EQ and effect settings are shared by all.
 - **Switch every effect on before saving the first snapshot, or re-save them all**: selecting an old snapshot brings back its old switches. Check with `state` in each.
-- Name them and set the fades: `snapname 2 "Verse 1" fade 2 1.5`.
-- Brightness that grows through the song: link a Tone frequency and an EQ shelf to the sound's Live Control (setup.md), then `live 1 35` per snapshot.
+- Name them and set the fades: `snapname 2 "Verse 1" fade 2 1.5`. Each of these takes about 30 s, so three per call at most.
+- Brightness that grows through the song: link a Tone frequency and an EQ shelf to the sound's Live Control (setup.md), then `live 1 35` per snapshot (it reads the bar back and lands within 5 %).
 - Check the arc by recording the same line in every snapshot: `phrase.py 1.2 1.6 'G2 B3 D4 G4' ...` plays joined-up chords at song speed. Verse to climax +4 to +5 dB measured well for a hymn (not yet judged by ear). Quicker first look: `snaptake.py 'G2 G3 D4 B4' 1 2 3` plays one chord on each snapshot.
 - Chords change fast? `smear.py take.wav B3 F#4` shows how long old notes hang on under the next chord.
 

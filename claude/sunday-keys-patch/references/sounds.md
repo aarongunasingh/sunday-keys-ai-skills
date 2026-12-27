@@ -22,6 +22,20 @@ Measured (chord C3 G3 C4 E4, 2026-12-27):
 - String Ensemble | Stack: about 1.5 s release, carries the low end.
 - JX Trackpad | Warm: very dark from the factory; approved after opening its high cut to 4.8 kHz.
 
+Orchestral sounds, measured 2026-12-27, each alone at its factory slider height. "Swell" = seconds until it is within 3 dB of its loudest.
+
+| Strings (B2 F#3 B3 D#4 F#4) | Level | Swell | What stands out |
+|---|---|---|---|
+| SK Orchestra, Smooth | -29.7 dB | 0.56 s | loudest, brightest, rings on longest: chosen to carry a song. Not known whether it has winds or horns in it |
+| SK Orchestra, Full | -31.8 | 0.3 s | more low end, darker |
+| Mello, Orchestra | -32.5 | not measured | mono and dull |
+| SK Orchestra, Strings | -33.6 | 0.9 s | wide, little low end, stops within a second |
+| Chamber Orchestra, Stack | -40.1 | 0.2 s | same tone, but 10 dB too quiet to lead |
+
+- Harps (B4 D#5 F#5 B5): **Gentle Harp** is the brightest, rings longest and survives mono. Folk Harp is more side than centre, so thin on a mono PA. CS Harp is quieter and shorter.
+- Dark pads (B1 F#2 B2 D#3 F#3): **Brassed Organ Pad** swells in over 1.9 s with its weight at 200 to 500 Hz, like low brass. Its factory EQ hides the top (high cut 2.8 kHz, a dip at 1.2 kHz): with the high cut at 9 kHz, taking the dip out gave 3 dB more mids. Clean Dirt and Ocean Current are nearly pure rumble. Epic Verb Dark and Full start at once and are mostly bass, weak at 200 to 500 Hz. Brass Destruction Pad and Bright Brass Sec Pad are 6 dB quieter and start at once.
+- At full slider, loudest moment: felt piano -15, SK Orchestra Smooth -20, Brassed Organ Pad -20, Gentle Harp -21 LUFS.
+
 ## Layers by style (starting points)
 | Style | Carries | Fills | Colour | Feel |
 |---|---|---|---|---|
@@ -29,6 +43,7 @@ Measured (chord C3 G3 C4 E4, 2026-12-27):
 | Worship ballad, small team | Felt or Soft grand | airy or warm pad, 4–6 dB under | Halo Shimmer on the pad for the bridge | soft top, more room |
 | Prayer / ambient | pad leads | second, darker pad or strings | felt piano, sparse, delay | long reverb, slow changes |
 | Grand hymn, choir and orchestra | Pipe Organ | piano 9–10 dB and strings 7–10 dB under the organ | choir 7–13 dB under, from the first chorus on | long hall, no delay, brightness grows |
+| Film ballad with orchestra (built once, not approved yet) | strings | felt piano 7 to 10 dB under | dark pad 4 dB under at the peak, 10 dB or more in verses; harp from B3 up, 7 to 10 dB under | large hall on the strings, brightness grows, 7 dB from verse to peak, ending on the pad alone |
 | Hymn, congregation | grand with little reverb | soft organ or strings | – | direct, rhythm clear |
 | Gospel | bright grand or electric piano | B3 organ with Rotor | brass stabs | dry, forward, dynamic |
 | Pop / upbeat | compressed or bright grand | short synth pad | pluck with 1/8d delay | tight, little tail |

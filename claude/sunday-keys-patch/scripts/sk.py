@@ -59,8 +59,8 @@ async def press(text):
     m = [i for i in await wait(text) if i[1] == text and i[0] == "Button"]
     if not m: raise SystemExit(f"FAILED: no button {text!r}")
     await tap(m[0][2], m[0][3])
-async def type_in(x, y, text):
-    await tap(x, y); await wait("space"); await asyncio.sleep(0.5); await call("iphone_type_text", text=text)
+async def type_in(x, y, text, **how):
+    await tap(x, y); await wait("space"); await asyncio.sleep(0.5); await call("iphone_type_text", text=text, **how)
 async def panel(title=""):
     """values inside the open panel: label lines followed by their reading"""
     e = [i for i in await els() if 240 < i[2] < 1000 and 30 < i[3] < 500 and i[0] in ("StaticText", "Button", "Switch") and not re.search(r"^(Sound/|Header/|Setlist/|Common/|Panic|Master|Effects, Notes|Audio 0|Midi, |Live Control|Add Sound|120|-?\d+ dB$|Patch Lock)", i[1]) or (290 < i[2] < 900 and 200 < i[3] < 500 and re.search(r"\d", i[1]) and i[0] == "StaticText")]
@@ -76,7 +76,7 @@ async def new(name):
     await press("Save"); await wait("Add Sound"); print("new patch:", name)
 async def browser(n, words):
     if not await els(f"Add Sound to Module {n}"): await tap(COL(n), 330); await wait(f"Add Sound to Module {n}")
-    if words: await type_in(1000, 78, words); await tap(1105, 767); await asyncio.sleep(1)
+    if words: await type_in(1000, 78, words, replace=True); await tap(1105, 767); await asyncio.sleep(1)          # replace: the box keeps the words of the last search
 async def rows(): return [(l, y) for k, l, x, y in await els() if k == "Button" and abs(x - 972) < 4 and 200 < y < 760]
 async def add(n):
     """add the sound that is selected in the open browser"""
@@ -93,7 +93,7 @@ async def audition(n, words):
         await tap(900, r[0][1]); await asyncio.sleep(1); await tap(62, 754); await asyncio.sleep(1.2)      # the piano button is dead until a sound is selected
         if not piano(await els("Add Sound")): raise SystemExit("the piano didn't open under the sound browser")
         r = await rows()
-    print("rows:", " ; ".join(f"{l} (y={y})" for l, y in r if y < 480), "\nstill open: record with audtake.py, then: pick N \"Name\", or cancel")
+    print("rows:", " ; ".join(f"{l} (y={y})" for l, y in r if y < 480), "\nstill open: record them with aud.sh, then: pick N \"Name\", or cancel")
 async def pick(n, name): await press(name); await add(n)
 async def cancel(): await press("Cancel"); await wait("Add Sound to Module", "gone"); print("nothing added")
 async def find(n, words):
@@ -258,10 +258,24 @@ async def vol(n, y):
         if old is not None: aim += goal - now
         old = now; await call("iphone_swipe", from_x=COL(n), from_y=now, to_x=COL(n) + 40, to_y=aim, seconds=0.6)
     raise SystemExit(f"slider of module {n} is at {now}, wanted {goal}")
+def bars(d):
+    """from the pixels of an upright 1180x820 picture: how full each Live Control bar is (%), and whether the module strip stands at its left end"""
+    px = lambda x, y: d[3 * (y * 1180 + x):3 * (y * 1180 + x) + 3]; lit = lambda p: max(p) - min(p) > 70          # the filled part has the module's colour, the rest is grey
+    return [round(sum(lit(px(x, 379)) for x in range(COL(n) - 70, COL(n) + 68)) / 1.38) for n in range(1, 6)], min(px(340, 569)) > 100      # (340,569): the scroll line under the modules
+async def look():
+    p = await photo(); d = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "transpose=2", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout; os.remove(p); return bars(d)
 async def live(n, pct):
-    """Live Control bar, 144 points wide: first to 0, then up, so it doesn't matter whether a drag counts as absolute or relative"""
-    x = COL(n) - 73; at = x + 1.44 * float(pct)
-    await call("iphone_batch", steps=[{"tool": "iphone_swipe", "from_x": a, "from_y": 394, "to_x": b, "to_y": 394, "seconds": 0.5} for a, b in ((x + 140, x - 15), (x + 2, at))][:2 if float(pct) else 1]); print(f"module {n}: live control {pct} %")
+    """a plain swipe on the bar scrolls the module strip instead, so hold 0.8 s first. That also opens a pop-up, closed by a tap beside it. Moves under about 5 % are swallowed"""
+    n = int(n); x = COL(n) - 73
+    for _ in range(6):
+        now, home = await look()
+        if not home: print("  module strip was scrolled, going back"); await call("iphone_batch", steps=[{"tool": "iphone_swipe", "from_x": 420, "from_y": 552, "to_x": 1100, "to_y": 552, "seconds": 0.4}, {"tool": "wait", "seconds": 0.9}]); continue
+        d = float(pct) - now[n - 1]
+        if now[n - 1] == 0 and any(l == "Live Control" and abs(a - COL(n) + 26) < 14 for _, l, a, b in await els("Live Control")): raise SystemExit(f"nothing is linked to module {n}'s Live Control yet, see setup.md")
+        if abs(d) <= 5: return print(f"module {n}: live control {now[n - 1]} %")
+        a = x + (18 if d > 0 else 126)
+        await call("iphone_batch", steps=[{"tool": "iphone_swipe", "from_x": a, "from_y": 394, "to_x": round(a + 1.44 * d, 1), "to_y": 394, "seconds": 0.6, "hold": 0.8}, {"tool": "wait", "seconds": 0.4}, {"tool": "iphone_tap", "x": 640, "y": 572}, {"tool": "wait", "seconds": 0.6}])
+    raise SystemExit(f"live control of module {n} is at {now[n - 1]} %, wanted {pct}" if home else "the module strip doesn't scroll back")
 async def setlist(name):
     """load a setlist"""
     if not await els("Load Setlist"): await tap(281, 118); await wait("Load Setlist")
@@ -326,5 +340,8 @@ if __name__ == "__main__":
         assert locate(e, "Reflectivity")[:3] == ("knob", 30, "%") and abs(locate(e, "Reflectivity")[3][0] - 337.5) < 1
         k, v, u, at = locate(e, "Wet"); assert k == "upright" and abs(spot(k, 40, at) - 355) < 3
         assert locate(e, "Attack") == ("knob", 20, "ms", (476, 269)); k, v, u, at = locate(o, "Blend"); assert k == "across" and v == 100 and abs(spot(k, 100, at) - 744) < 3
+        d = bytearray(b"\x50" * 1180 * 820 * 3)
+        for a in range(COL(2) - 70, COL(2) - 1): d[3 * (379 * 1180 + a):3 * (379 * 1180 + a) + 3] = b"\x20\xd0\x60"
+        assert bars(d) == ([0, 50, 0, 0, 0], False); d[3 * (569 * 1180 + 340):3 * (569 * 1180 + 340) + 3] = b"\x9e" * 3; assert bars(d)[1]
         raise SystemExit(print("ok"))
     asyncio.run(main(sys.argv[1:]))
