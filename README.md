@@ -145,7 +145,7 @@ Say what you hear. You don't need technical words:
 
 ## The brief
 
-The brief is plain text, so nothing gets lost when you copy it. It covers the key, tempo, chord speed, each layer, each section and up to five snapshots. Everything in it is marked as heard, seen or guessed.
+The brief is plain text, so nothing gets lost when you copy it. It covers the key, tempo, chord speed, each layer, any arps or sequences, each section and up to five snapshots. Everything in it is marked as heard, seen or guessed.
 
 Levels are words instead of percentages, because every sound in Sunday Keys has its own loudness. Claude turns the words into measured differences:
 
@@ -174,6 +174,7 @@ A hymn patch with pipe organ, grand piano, strings and choir, built with the Cla
 - **One tested setup.** The scripts tap fixed positions on an 1180 × 820 screen. Another iPad size or a new version of the app can break them.
 - **The Gemini skill is new.** Its format was checked, but it hasn't been run in Gemini yet (December 2026).
 - **Gemini's hearing.** Google's documentation says it listens in mono at reduced quality. Claude therefore looks up key and tempo separately and doesn't rely on Gemini for stereo width or fine treble.
+- **Arps and sequences.** Gemini describes the pattern step by step, and Claude rebuilds it with the Arpeggiator or Sequencer in Sunday Keys. This part is new and hasn't been tried on an iPad yet. Expect the rhythm to be more accurate than the exact notes.
 - **Short recordings.** One recording lasts 18 seconds at most.
 - **No touch.** On-screen keys always play equally loud, so soft and loud playing needs your hands.
 - **Not tested:** recording while an audio interface is connected to the iPad.

@@ -87,6 +87,7 @@ If the song has sections, set up snapshots once the full sound is right: `snap 1
 - Name them and set the fades: `snapname 2 "Verse 1" fade 2 1.5`. Each of these takes about 30 s, so three per call at most.
 - Brightness that grows through the song: link a Tone frequency and an EQ shelf to the sound's Live Control (setup.md), then `live 1 35` per snapshot (it reads the bar back and lands within 5 %).
 - Check the arc by recording the same line in every snapshot: `phrase.py 1.2 1.6 'G2 B3 D4 G4' ...` plays joined-up chords at song speed. Verse to climax +4 to +5 dB measured well for a hymn (not yet judged by ear). Quicker first look: `snaptake.py 'G2 G3 D4 B4' 1 2 3` plays one chord on each snapshot.
+- An arp or sequence in the song: `references/gemini-brief.md`, section Arps. `steps.py take.wav BPM 1/16 'C4 E4 G4'` checks which note plays on each step.
 - Chords change fast? `smear.py take.wav B3 F#4` shows how long old notes hang on under the next chord.
 
 If the user brings a guide or chart, follow it, but set levels by measured loudness, not by its percentages: sounds differ by 7 dB at the same slider height. List what you did differently and why.
